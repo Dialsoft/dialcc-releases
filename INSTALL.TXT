@@ -1,0 +1,111 @@
+DIALCC  Chit Chatters for The Major BBS v10              Install Guide  v4.0.2
+==============================================================================
+By Marc (Dialsoft) and Claude (Anthropic AI).
+
+Global chat channels.  Callers type a channel's sign and a message, such as
+]]Hello!  at almost any prompt, and everyone tuned to the same frequency of
+that channel sees it.  No activation code, no trial period.
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10).  Nothing else.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALCC-v4.0.2-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.
+4. Start the BBS.
+Setup adds one entry to Windows Settings > Apps, to uninstall it there.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALCC-v4.0.2.zip into C:\BBSV10, keeping folders.
+3. Start the BBS.
+
+ADD IT TO THE MENU TREE (required)
+Add a module page for "DIALCC Chit Chatters".  The BBS only loads the module
+while a menu page uses it.  If it is missing from the offline Menu Tree
+editor's pick list, add the page with Menu Magician while the BBS is running.
+Callers can chat without ever visiting the page.
+
+CHECK IT LOADED
+Restart the BBS and look in the audit trail for:
+    DIALCC LOADED                every start, with the number of channels
+    DIALCC OLD DIALCC.MSG        the DIALCC.MSG in C:\BBSV10 is not the one
+                                 of this release: install it again.  The
+                                 module stays off rather than risk the BBS.
+
+COMING FROM CHIT CHATTERS 3
+- Your DIALCC.CFG in the BBS folder is read at the first start and copied to
+  C:\BBSV10\DIALCC.  The old file stays as it is.  Lines with mistakes are
+  left out and named in the audit trail.
+- The options you set in the old DIALCC.MSG, and the frequencies callers had
+  chosen, are not carried over.  Callers start at your defaults.  Setup
+  keeps the old file as DIALCC\BACKUP\DIALCC3.MSG.
+- Zip users: remove the old DIALCC.MSG before unzipping.
+
+FOR CALLERS
+    CHITCHAT          how it works, and the channels
+    ]]Hello           say something on channel ]]
+    ]]                who is on the channel at your frequency
+    ]]?               help for the channel
+    ]]=123456         tune to a frequency;  ]]=OFF  ]]=ON  ]]=DEF
+    ]]>name Hello     say something to one person (everyone can read it)
+    ]]dice 3,6        roll three dice with six sides
+    ]]ga waves        an action: "Alice waves"
+    CHITFREQ          what your channels are tuned to
+    CHITPLUS          advanced options, with CHITLON and CHITLOF for notices
+                      when people log on and off
+
+FOR THE SYSOP
+On the Chit Chatters page:  C Channels  adds, changes and deletes channels;
+S Settings  changes keys, commands and the other options.  Both work at once,
+with no restart.  Who sees them: holders of the CFGKEY key (SYSOP).
+    CHITLIST          everyone's channels and frequencies
+    CHITFREQ name     the same for one person
+    ]]#               everyone on a channel, whatever the frequency
+    CHITCFG GO        load DIALCC.CFG again after you edited it yourself
+Every command and setting is explained in the manual:
+    https://dialsoft.com/dialcc/manual/
+
+FILES
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALCC.DLL   the module      DIALCC.MDF   module definition
+    DIALCC.MSG   options and texts (the BBS builds DIALCC.MCV from it)
+In C:\BBSV10\DIALCC:
+    DIALCC.TXT   this guide      DIALCC.RLN   release notes
+    DIALMRG.EXE  keeps your MSG edits when you upgrade
+    DIALUNIN.EXE uninstaller (installer version only)
+    DIALCC.CFG   the channels    DIALCC.BAK   the channels before the last
+                                              change
+    DIALCC.SET   settings saved on the settings screen
+    DIALCC.DAT   callers' frequencies and notice choices (Btrieve)
+
+UPGRADING
+The installer keeps a copy of the old files in DIALCC\BACKUP and merges your
+DIALCC.MSG text and option edits into the new DIALCC.MSG (from 4.0.2 on).
+Zip users: copy C:\BBSV10\DIALCC.MSG to C:\BBSV10\DIALCC\OLD.MSG before
+unzipping, then run in C:\BBSV10:
+    DIALCC\DIALMRG DIALCC\OLD.MSG DIALCC.MSG DIALCC.MSG
+
+UNINSTALL
+Shut the BBS down and run C:\BBSV10\DIALCC\DIALUNIN.EXE, then remove the
+module page from the Menu Tree.  It asks whether to keep your channels,
+settings and callers' frequencies.
+
+TESTING
+Every build runs the test suite first: damaged and random channel files, and
+the real module code on a stand-in BBS with 40 callers, 150 channels, hangups,
+full output buffers and 60,000 random lines.
+
+SOURCES
+    Chit Chatters 3.00a, source and manual (Dialsoft, 1999)
+    The Major BBS v10 module SDK and Developer's Guide
+      https://github.com/TheMajorBBS/MBBS-v10-module-SDK
+    GSBL Windows Programmer's Guide
+    Marsaglia, "Xorshift RNGs" (Journal of Statistical Software, 2003)
+
+CREDITS
+    Marc (Dialsoft)          Chit Chatters 1996 to 1999, idea and design
+    Claude (Anthropic AI)    version 4: design, code, builds and tests
