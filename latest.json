@@ -1,14 +1,14 @@
 {
   "name": "DIALCC",
   "description": "Chit Chatters: global chat channels for The Major BBS v10",
-  "version": "4.0.2",
-  "tag": "DIALCC-v4.0.2",
-  "published": "2026-12-25",
-  "setup": "https://github.com/Dialsoft/dialcc-releases/releases/download/DIALCC-v4.0.2/DIALCC-v4.0.2-Setup.exe",
-  "setup_size": 375135,
-  "zip": "https://github.com/Dialsoft/dialcc-releases/releases/download/DIALCC-v4.0.2/DIALCC-v4.0.2.zip",
-  "zip_size": 85477,
-  "release": "https://github.com/Dialsoft/dialcc-releases/releases/tag/DIALCC-v4.0.2",
+  "version": "4.0.3",
+  "tag": "DIALCC-v4.0.3",
+  "published": "2026-12-26",
+  "setup": "https://github.com/Dialsoft/dialcc-releases/releases/download/DIALCC-v4.0.3/DIALCC-v4.0.3-Setup.exe",
+  "setup_size": 353864,
+  "zip": "https://github.com/Dialsoft/dialcc-releases/releases/download/DIALCC-v4.0.3/DIALCC-v4.0.3.zip",
+  "zip_size": 84420,
+  "release": "https://github.com/Dialsoft/dialcc-releases/releases/tag/DIALCC-v4.0.3",
   "notes": "https://raw.githubusercontent.com/Dialsoft/dialcc-releases/main/RELEASE_NOTES.md",
   "install": "https://raw.githubusercontent.com/Dialsoft/dialcc-releases/main/INSTALL.TXT"
 }
